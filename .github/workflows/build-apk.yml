@@ -23,10 +23,11 @@ jobs:
           java-version: "17"
           distribution: "temurin"
 
-      - name: Install Gradle and build APK
+      - name: Build Debug APK with Gradle 8.9
         run: |
-          sudo apt-get update && sudo apt-get install -y gradle
-          gradle assembleDebug --stacktrace
+          curl -fsSL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o gradle.zip
+          unzip -q gradle.zip -d /opt/gradle
+          /opt/gradle/gradle-8.9/bin/gradle assembleDebug --info
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
